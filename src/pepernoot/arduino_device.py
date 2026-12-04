@@ -1,35 +1,33 @@
 import pyvisa
 
+rm = pyvisa.ResourceManager("@py")
+
 
 def list_resources():
     """Geef de beschikbare VISA-poorten terug."""
-    manager = pyvisa.ResourceManager("@py")
-    try:
-        return manager.list_resources()
-    finally:
-        manager.close()
+    ports = rm.list_resources()
+    return ports
 
 
 class ArduinoVISADevice:
     """Lees een Arduino uit via VISA, zoals in de diodeproef."""
 
     def __init__(self, name):
-        self.manager = pyvisa.ResourceManager("@py")
-        try:
-            self.device = self.manager.open_resource(
-                name, read_termination="\r\n", write_termination="\n"
-            )
-        except Exception:
-            self.manager.close()
-            raise
+        self.device = rm.open_resource(
+            name,
+            read_termination="\r\n",
+            write_termination="\n",
+        )
 
     def get_input_voltage(self, channel):
         """Lees de spanning op een meetkanaal in volt."""
-        meetwaarde = float(self.device.query(f"MEAS:CH{channel}?"))
-        return meetwaarde * 3.3 / 1023
+        opdracht = f"MEAS:CH{channel}?"
+        antwoord = self.device.query(opdracht)
+        meetwaarde = float(antwoord)
+        volledige_spanning = 3.3
+        maximale_meetwaarde = 1023
+        spanning = meetwaarde / maximale_meetwaarde * volledige_spanning
+        return spanning
 
     def close(self):
-        try:
-            self.device.close()
-        finally:
-            self.manager.close()
+        self.device.close()
