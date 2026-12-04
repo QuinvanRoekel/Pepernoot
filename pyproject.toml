@@ -7,10 +7,15 @@ authors = [
     { name = "QuinvanRoekel", email = "quinvanroekel@gmail.com" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "pyserial>=3.5",
+    "pyvisa>=1.16.2",
+    "pyvisa-py>=0.8.1",
+]
 
 [project.scripts]
-pepernoot = "pepernoot:main"
+pepernoot = "pepernoot.receiver_gui:main"
+pepernoot-receiver = "pepernoot.receiver:main"
 
 [build-system]
 requires = ["uv_build>=0.13.7,<0.14.0"]
