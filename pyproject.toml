@@ -7,7 +7,9 @@ authors = [
     { name = "QuinvanRoekel", email = "quinvanroekel@gmail.com" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "pyvisa>=1.16.2",
+]
 
 [project.scripts]
 pepernoot = "pepernoot:main"
