@@ -9,8 +9,10 @@ authors = [
 requires-python = ">=3.14"
 dependencies = [
     "pyserial>=3.5",
+    "pyside6-essentials>=6.12.1",
     "pyvisa>=1.16.2",
     "pyvisa-py>=0.8.1",
+    "qtwidgets>=1.1",
 ]
 
 [project.scripts]

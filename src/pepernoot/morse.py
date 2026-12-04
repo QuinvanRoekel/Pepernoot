@@ -1,0 +1,77 @@
+from pepernoot.sender import ArduinoVISADevice
+
+
+morse_code = {
+    # Letters
+    "A": ".-",    "B": "-...",  "C": "-.-.",  "D": "-..",
+    "E": ".",     "F": "..-.",  "G": "--.",   "H": "....",
+    "I": "..",    "J": ".---",  "K": "-.-",   "L": ".-..",
+    "M": "--",    "N": "-.",    "O": "---",   "P": ".--.",
+    "Q": "--.-",  "R": ".-.",   "S": "...",   "T": "-",
+    "U": "..-",   "V": "...-",  "W": ".--",   "X": "-..-",
+    "Y": "-.--",  "Z": "--..",
+
+    # Cijfers
+    "0": "-----", "1": ".----", "2": "..---", "3": "...--",
+    "4": "....-", "5": ".....", "6": "-....", "7": "--...",
+    "8": "---..", "9": "----.",
+
+    # Leestekens
+    ".": ".-.-.-",   # punt
+    ",": "--..--",   # komma
+    "?": "..--..",   # vraagteken
+    "'": ".----.",   # apostrof
+    "!": "-.-.--",   # uitroepteken
+    "/": "-..-.",    # schuine streep
+    "(": "-.--.",    # haakje openen
+    ")": "-.--.-",   # haakje sluiten
+    "&": ".-...",    # ampersand
+    ":": "---...",   # dubbele punt
+    ";": "-.-.-.",   # puntkomma
+    "=": "-...-",    # is-gelijkteken
+    "+": ".-.-.",    # plusteken
+    "-": "-....-",   # koppelteken / min
+    "_": "..--.-",   # underscore
+    '"': ".-..-.",   # aanhalingsteken
+    "$": "...-..-",  # dollarteken
+    "@": ".--.-.",   # apenstaartje
+}
+port= "ASRL9::INSTR"
+text= "SOS"
+UNIT = 0.1
+
+class morse:
+    
+    def __init__(self,port):
+        self.diode = ArduinoVISADevice(port)
+
+    def text_to_morse(self,text):
+
+        self.morse = ""
+        for letter in text.upper():
+            if letter == " ":
+                self.morse = self.morse + "/"
+            elif letter in morse_code:
+                self.morse = self.morse + morse_code[letter] + " "
+        print(self.morse.strip())
+        return self.morse.strip()
+
+    def send_morse(self,morse):
+        self.morse = morse
+        # Sends the morse code to the Arduino as light
+        for sign in self.morse:
+            if sign == ".":
+                self.diode.lights_on()
+                self.diode.sleep(UNIT)  
+            elif sign == "-":
+                self.diode.lights_on()
+                self.diode.sleep(2*UNIT)            
+            elif sign == " ":
+                self.diode.sleep(6 * UNIT)      
+            elif sign == "/":
+                self.diode.sleep(14 * UNIT) 
+        self.diode.lights_off()
+# send = morse("ASRL9::INSTR")  
+# code = send.text_to_morse(text)
+# send.send_morse(code)
+
