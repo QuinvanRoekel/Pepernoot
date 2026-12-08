@@ -48,8 +48,8 @@ class UserInterface(QtWidgets.QMainWindow):
     def scan_button_clicked(self):
         """ This method will activate the plot method if the scan button is clicked.
 """
-        ontvang = morse("ASRL11::INSTR")  
-        morser = ArduinoVISADevice_ontvang("ASRL11::INSTR")
+        ontvang = morse(f"{self.ports.currentText()}")  
+        morser = ArduinoVISADevice_ontvang(f"{self.ports.currentText()}")
         ontvang.morse_to_text(morser)
         self.textedit.append(f"{ontvang.morse_to_text(morser)}")
 
