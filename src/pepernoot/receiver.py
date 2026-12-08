@@ -31,31 +31,29 @@ class ArduinoVISADevice_ontvang:
         light_was_on = False
         started = False
         start = time.time()
-        while True:
-            value = int(self.device.query("MEAS:CH0?"))
-            if value < THRESHOLD:
-                light_on = True
+        value = int(self.device.query("MEAS:CH0?"))
+        if value < THRESHOLD:
+            light_on = True
             duration = (time.time() - start) / UNIT    # tijd in units
 
-            if light_on and not light_was_on:
-                # licht gaat AAN: de pauze is voorbij
-                if started:
-                    if duration >= 14:
-                        self.morse = self.morse + " / "
-                    elif duration >= 6:
-                        self.morse = self.morse + " "
-                started = True
-                start = time.time()
-            elif not light_on and light_was_on:
-                # licht gaat UIT: was het een punt of een streep?
-                if duration < 2:
-                    self.morse = self.morse + "."
-                else:
-                    self.morse = self.morse + "-"
-                start = time.time()
-            elif not light_on and started and duration > 10:
-                # lang niks gezien: bericht is klaar
-                break
+        if light_on and not light_was_on:
+            # licht gaat AAN: de pauze is voorbij
+            if started:
+                if duration >= 14:
+                    self.morse = self.morse + " / "
+                elif duration >= 6:
+                    self.morse = self.morse + " "
+            started = True
+            start = time.time()
+        elif not light_on and light_was_on:
+            # licht gaat UIT: was het een punt of een streep?
+            if duration < 2:
+                self.morse = self.morse + "."
+            else:
+                self.morse = self.morse + "-"
+            start = time.time()
+        elif not light_on and started and duration > 10:
+            # lang niks gezien: bericht is klaar
             light_was_on = light_on
         return self.morse.strip()
             
