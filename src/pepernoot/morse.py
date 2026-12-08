@@ -1,5 +1,5 @@
-from pepernoot.sender import ArduinoVISADevice
-
+from pepernoot.sender import ArduinoVISADevice_send
+from pepernoot.receiver import ArduinoVISADevice_ontvang
 
 morse_code = {
     # Letters
@@ -44,7 +44,8 @@ morser= "... --- .../..."
 class morse:
     
     def __init__(self,port):
-        self.diode = ArduinoVISADevice(port)
+        self.diode = ArduinoVISADevice_send(port)
+
 
     def text_to_morse(self,text):
 
@@ -58,8 +59,6 @@ class morse:
         return self.morse.strip()
 
     def morse_to_text(self,morse):
-
-        morse = morser
         self.text = ""
         code = ""
         for sign in morse + " ":
@@ -90,8 +89,8 @@ class morse:
             elif sign == "/":
                 self.diode.sleep(14 * UNIT) 
         self.diode.lights_off()
-        
-send = morse("ASRL9::INSTR")  
+
+# send = morse("ASRL9::INSTR")  
 
 
-woord= send.morse_to_text(morse)
+# woord= send.morse_to_text(morser)

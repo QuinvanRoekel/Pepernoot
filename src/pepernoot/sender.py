@@ -16,7 +16,7 @@ print(ports)
 port= "ASRL9::INSTR"
 voltage = 1023
 
-class ArduinoVISADevice:
+class ArduinoVISADevice_send:
     """ For information to and from the arduino
     Args: port(int): "ASRL(number)::INSTR"
           Sleep(int): Time of wait before next round in for-loop
@@ -35,3 +35,4 @@ class ArduinoVISADevice:
             light_out = self.device.query(f"OUT:CH0 {1023-voltage}")
     def sleep(self,sleep):
         time.sleep(sleep)
+
