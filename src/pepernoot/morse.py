@@ -37,7 +37,9 @@ morse_code = {
     "@": ".--.-.",   # apenstaartje
 }
 port= "ASRL9::INSTR"
+
 UNIT = 0.1
+
 
 class morse:
     
