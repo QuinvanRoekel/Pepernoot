@@ -39,6 +39,7 @@ morse_code = {
 port= "ASRL9::INSTR"
 text= "SOS"
 UNIT = 0.1
+morser= "... --- .../..."
 
 class morse:
     
@@ -56,6 +57,24 @@ class morse:
         print(self.morse.strip())
         return self.morse.strip()
 
+    def morse_to_text(self,morse):
+
+        morse = morser
+        self.text = ""
+        code = ""
+        for sign in morse + " ":
+            if sign == "." or sign == "-":
+                code = code + sign
+            elif sign == " " or sign == "/":
+                for letter in morse_code:
+                    if morse_code[letter] == code:
+                        self.text = self.text + letter
+                code = ""
+                if sign == "/":
+                    self.text = self.text + " "
+        print(self.text.strip())
+        return self.text.strip()
+ 
     def send_morse(self,morse):
         self.morse = morse
         # Sends the morse code to the Arduino as light
@@ -71,7 +90,8 @@ class morse:
             elif sign == "/":
                 self.diode.sleep(14 * UNIT) 
         self.diode.lights_off()
-# send = morse("ASRL9::INSTR")  
-# code = send.text_to_morse(text)
-# send.send_morse(code)
+        
+send = morse("ASRL9::INSTR")  
 
+
+woord= send.morse_to_text(morse)
