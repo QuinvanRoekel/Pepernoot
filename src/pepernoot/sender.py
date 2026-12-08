@@ -27,12 +27,10 @@ class ArduinoVISADevice_send:
       self.device = rm.open_resource(f"{self.port}", read_termination="\r\n", write_termination="\n")
     
     def lights_on(self):
-        for voltage in range (0,1023,20):
-            identification = self.device.query(f"OUT:CH0 {voltage}")
+        self.device.query("OUT:CH0 1023")
     
     def lights_off(self):
-        for voltage in range (0,1023,20):
-            light_out = self.device.query(f"OUT:CH0 {1023-voltage}")
+        self.device.query("OUT:CH0 0")
     def sleep(self,sleep):
         time.sleep(sleep)
 

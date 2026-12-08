@@ -43,8 +43,9 @@ UNIT = 0.1
 
 class morse:
     
-    def __init__(self,port):
-        self.diode = ArduinoVISADevice_send(port)
+    def __init__(self,port=None):
+        if port is not None:
+            self.diode = ArduinoVISADevice_send(port)
 
 
     def text_to_morse(self,text):
@@ -81,9 +82,13 @@ class morse:
             if sign == ".":
                 self.diode.lights_on()
                 self.diode.sleep(UNIT)  
+                self.diode.lights_off()
+                self.diode.sleep(UNIT)
             elif sign == "-":
                 self.diode.lights_on()
-                self.diode.sleep(2*UNIT)            
+                self.diode.sleep(2*UNIT)
+                self.diode.lights_off()
+                self.diode.sleep(UNIT)
             elif sign == " ":
                 self.diode.sleep(6 * UNIT)      
             elif sign == "/":
