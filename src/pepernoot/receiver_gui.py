@@ -37,7 +37,11 @@ class UserInterface(QtWidgets.QMainWindow):
         self.ports= QtWidgets.QComboBox()
         self.ports.addItems(list_resources())
         hbox.addWidget(self.ports)
-    
+            # create textbox
+        # add textbox to vertical layout
+        self.textedit = QtWidgets.QTextEdit()
+        vbox.addWidget(self.textedit)
+
 
     # decorate method with Slot function
     @Slot()
@@ -47,6 +51,8 @@ class UserInterface(QtWidgets.QMainWindow):
         ontvang = morse("ASRL11::INSTR")  
         morser = ArduinoVISADevice_ontvang("ASRL11::INSTR")
         ontvang.morse_to_text(morser)
+        self.textedit.append(f"{ontvang.morse_to_text(morser)}")
+
 
 
 def main():
